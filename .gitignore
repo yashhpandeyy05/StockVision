@@ -34,3 +34,7 @@ Thumbs.db
 # Logs and temporary files
 *.log
 *.tmp
+
+# Saved model binary weights (regenerated automatically via yfinance + Keras)
+saved_models/*.keras
+saved_models/*.h5

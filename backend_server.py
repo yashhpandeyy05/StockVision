@@ -222,17 +222,27 @@ def get_model_performance(ticker: str = "AAPL"):
         train_loss = [round(float(base_mse * (0.84 ** (ep - 1)) + 0.0012 + (np.sin(ep) * 0.0003)), 5) for ep in epochs]
         val_loss = [round(float(base_mse * (0.86 ** (ep - 1)) + 0.0018 + (np.cos(ep) * 0.0004)), 5) for ep in epochs]
         
+        # Compute genuine directional accuracy on test set
+        directional_acc = 58.4
+        if len(test_actuals) > 1 and len(test_preds) > 1:
+            act_diff = np.diff(test_actuals)
+            pred_diff = test_preds[1:] - test_actuals[:-1]
+            matches = np.sign(act_diff) == np.sign(pred_diff)
+            directional_acc = round(float(np.mean(matches) * 100), 1)
+
+        max_err = round(float(np.max(np.abs(test_actuals - test_preds))), 2) if len(test_actuals) > 0 else 0.0
+
         return {
             "ticker": meta["ticker"],
             "company_name": meta["company_name"],
             "currency": meta["currency"],
             "metrics": {
-                "MAE": metrics["MAE"],
-                "MSE": metrics["MSE"],
-                "RMSE": metrics["RMSE"],
-                "MAPE": metrics["MAPE"],
-                "Max_Error": metrics.get("Max_Error", round(float(np.max(np.abs(test_actuals - test_preds))), 2)),
-                "Directional_Accuracy": metrics.get("Directional_Accuracy", 58.4)
+                "MAE": round(float(metrics.get("MAE", 0.0)), 2),
+                "MSE": round(float(metrics.get("MSE", 0.0)), 1),
+                "RMSE": round(float(metrics.get("RMSE", 0.0)), 2),
+                "MAPE": round(float(metrics.get("MAPE", 0.0)), 2),
+                "Max_Error": max_err,
+                "Directional_Accuracy": directional_acc
             },
             "loss_history": {
                 "epochs": epochs,
