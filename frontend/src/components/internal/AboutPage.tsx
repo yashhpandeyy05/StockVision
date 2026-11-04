@@ -1,5 +1,5 @@
 import React from 'react';
-import { Info, ShieldAlert, Cpu, Database, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Info, ShieldAlert, Cpu, Database, CheckCircle, AlertTriangle, FileText, Download } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -18,6 +18,33 @@ export const AboutPage: React.FC = () => {
         <p className="text-xs text-slate-400 mt-1">
           Comprehensive overview of platform design, neural sequential model, data pipelines, and quantitative disclosures.
         </p>
+      </div>
+
+      {/* WHITE PAPER PDF DOWNLOAD BANNER */}
+      <div className="p-4 rounded-xl bg-gradient-to-r from-[#121B2F] to-[#1E293B] border border-[#3A4BFF]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-[#3A4BFF]/10">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-[#3A4BFF]/20 border border-[#3A4BFF]/40 flex items-center justify-center text-[#3A4BFF] shrink-0">
+            <FileText className="w-5 h-5" />
+          </div>
+          <div>
+            <h4 className="text-sm font-bold text-white flex items-center gap-2">
+              LSTM Architecture &amp; Backend Technical Whitepaper
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#3A4BFF] text-white">PDF (3 Pages)</span>
+            </h4>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Comprehensive publication covering mathematical gating, sliding windows, anti-leakage scaling, and autoregressive rollout.
+            </p>
+          </div>
+        </div>
+        <a
+          href="/whitepaper.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 bg-[#3A4BFF] hover:bg-[#3240DB] text-white text-xs font-mono font-bold rounded-lg transition-all flex items-center gap-2 shrink-0 shadow-md shadow-[#3A4BFF]/20"
+        >
+          <Download className="w-4 h-4" />
+          <span>Open / Download PDF</span>
+        </a>
       </div>
 
       <div className="space-y-5 text-xs text-slate-300 leading-relaxed font-sans">

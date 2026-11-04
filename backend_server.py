@@ -275,6 +275,14 @@ def remove_from_user_watchlist(ticker: str = Query(...)):
     success = remove_from_watchlist(ticker)
     return {"success": success, "ticker": ticker.upper()}
 
+@app.get("/whitepaper.pdf")
+@app.get("/api/whitepaper.pdf")
+def serve_whitepaper_pdf():
+    pdf_file = os.path.join(ROOT_DIR, "StockVision_AI_LSTM_Architecture_and_Backend.pdf")
+    if os.path.exists(pdf_file):
+        return FileResponse(pdf_file, media_type="application/pdf", filename="StockVision_AI_LSTM_Architecture_and_Backend.pdf")
+    raise HTTPException(status_code=404, detail="Whitepaper PDF not found")
+
 # Mount Static Frontend Bundle
 if os.path.exists(FRONTEND_DIST):
     assets_dir = os.path.join(FRONTEND_DIST, "assets")
