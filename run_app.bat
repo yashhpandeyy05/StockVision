@@ -1,6 +1,6 @@
 @echo off
 title StockVision AI - Modern Full-Stack Stock Prediction Website
-cd /d "E:\stock_prediction"
+cd /d "%~dp0"
 echo =====================================================================
 echo                STOCKVISION AI - FULL-STACK PLATFORM
 echo =====================================================================
@@ -12,5 +12,9 @@ echo Website URL: http://localhost:8000
 echo =====================================================================
 
 start http://127.0.0.1:8000
-python backend_server.py
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" backend_server.py
+) else (
+    python backend_server.py
+)
 pause

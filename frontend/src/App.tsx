@@ -375,8 +375,8 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#0A0F1D] text-slate-100 flex flex-col font-sans selection:bg-[#3A4BFF] selection:text-white">
       {/* LANDING PAGE HEADER WITH SLIDETABS & TERMINAL LAUNCHER */}
-      <header className="sticky top-0 z-50 bg-[#0E1626]/90 backdrop-blur-lg border-b border-slate-800/80 px-4 md:px-8 py-3">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 bg-[#0E1626]/90 backdrop-blur-lg border-b border-slate-800/80 px-4 md:px-6 lg:px-8 py-3">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-4">
           {/* Brand Logo & Name */}
           <div 
             onClick={() => setViewMode('landing')}
@@ -394,7 +394,7 @@ export function App() {
           </div>
 
           {/* SlideTabs Component Navigation */}
-          <div className="w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+          <div className="w-full lg:w-auto max-w-full overflow-x-auto lg:overflow-visible pb-0.5 lg:pb-0">
             <SlideTabs
               tabs={["Home", "Overview", "Stock Analysis", "Predictions", "Watchlist"]}
               selected={0}
@@ -409,10 +409,10 @@ export function App() {
           </div>
 
           {/* Open Terminal Direct CTA */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => navigateToInternal('overview')}
-              className="px-4 py-2 bg-[#3A4BFF] hover:bg-[#3240DB] text-white font-bold rounded-lg text-xs font-mono flex items-center gap-1.5 shadow-md shadow-[#3A4BFF]/25 transition-all"
+              className="whitespace-nowrap px-4 py-2 bg-[#3A4BFF] hover:bg-[#3240DB] text-white font-bold rounded-lg text-xs font-mono flex items-center gap-1.5 shadow-md shadow-[#3A4BFF]/25 transition-all"
             >
               <span>Launch Terminal</span>
               <ArrowRight className="w-3.5 h-3.5" />
