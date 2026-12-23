@@ -47,7 +47,11 @@ export const SlideTabs: React.FC<SlideTabsProps> = ({
     updatePosition();
     // Run again briefly after layout paints
     const timer = setTimeout(updatePosition, 50);
-    return () => clearTimeout(timer);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", updatePosition);
+    };
   }, [selected]);
 
   return (
@@ -57,7 +61,7 @@ export const SlideTabs: React.FC<SlideTabsProps> = ({
         // to the position of the currently selected tab.
         updatePosition();
       }}
-      className="relative mx-auto flex w-fit rounded-full border-2 border-slate-700/80 bg-[#121B2F]/90 backdrop-blur-md p-1 shadow-xl"
+      className="relative mx-auto flex w-fit max-w-full items-center rounded-full border-2 border-slate-700/80 bg-[#121B2F]/90 backdrop-blur-md p-1 shadow-xl"
     >
       {tabs.map((tab, i) => (
         <Tab
@@ -104,7 +108,7 @@ const Tab = React.forwardRef<HTMLLIElement, TabProps>(({ children, setPosition, 
           opacity: 1,
         });
       }}
-      className="relative z-10 block cursor-pointer px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-colors duration-200 md:px-5 md:py-2.5 md:text-xs"
+      className="relative z-10 block whitespace-nowrap cursor-pointer px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-colors duration-200 lg:px-4 lg:py-2 xl:px-5 lg:text-xs"
     >
       {children}
     </li>
@@ -124,7 +128,7 @@ const Cursor: React.FC<{ position: Position }> = ({ position }) => {
         stiffness: 400,
         damping: 30,
       }}
-      className="absolute z-0 h-7 rounded-full bg-sky-500 shadow-md shadow-sky-500/30 md:h-9"
+      className="absolute z-0 h-7 rounded-full bg-sky-500 shadow-md shadow-sky-500/30 lg:h-8"
     />
   );
 };

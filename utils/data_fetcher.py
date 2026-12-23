@@ -143,12 +143,23 @@ def get_quick_quote(ticker_symbol: str):
     try:
         t = yf.Ticker(clean_ticker)
         hist = t.history(period="5d")
+        if hist.empty or 'Close' not in hist.columns:
+            return None
+        hist = hist.dropna(subset=['Close'])
         if hist.empty or len(hist) < 1:
             return None
         last_close = float(hist['Close'].iloc[-1])
         prev_close = float(hist['Close'].iloc[-2]) if len(hist) > 1 else last_close
+        if not np.isfinite(last_close):
+            return None
+        if not np.isfinite(prev_close) or prev_close == 0:
+            prev_close = last_close
         change = round(last_close - prev_close, 2)
         change_pct = round((change / prev_close) * 100, 2) if prev_close else 0.0
+        if not np.isfinite(change):
+            change = 0.0
+        if not np.isfinite(change_pct):
+            change_pct = 0.0
         
         currency = "INR" if clean_ticker.endswith(".NS") or clean_ticker.endswith(".BO") else "USD"
         return {

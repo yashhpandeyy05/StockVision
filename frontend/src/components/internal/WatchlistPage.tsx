@@ -80,8 +80,8 @@ export const WatchlistPage: React.FC<WatchlistPageProps> = ({
       </div>
 
       {/* QUICK SUGGESTIONS STRIP */}
-      <div className="flex items-center gap-2 overflow-x-auto text-xs font-mono">
-        <span className="text-slate-500">Quick Add:</span>
+      <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <span className="text-slate-500 shrink-0">Quick Add:</span>
         {suggestions.map((sym) => {
           const isAdded = watchlist.some((w) => w.ticker === sym);
           return (
