@@ -1,7 +1,8 @@
 import os
 import json
 
-WATCHLIST_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "watchlist.json")
+BUNDLED_WATCHLIST_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "watchlist.json")
+WATCHLIST_FILE = "/tmp/watchlist.json" if os.environ.get("VERCEL") else BUNDLED_WATCHLIST_FILE
 
 DEFAULT_WATCHLIST = ["AAPL", "NVDA", "TSLA", "MSFT", "RELIANCE.NS"]
 
@@ -10,10 +11,22 @@ def get_watchlist() -> list:
     Retrieves the user's saved stock watchlist from persistent storage.
     """
     if not os.path.exists(WATCHLIST_FILE):
-        os.makedirs(os.path.dirname(WATCHLIST_FILE), exist_ok=True)
-        with open(WATCHLIST_FILE, "w") as f:
-            json.dump(DEFAULT_WATCHLIST, f, indent=2)
-        return DEFAULT_WATCHLIST
+        seed = DEFAULT_WATCHLIST
+        if WATCHLIST_FILE != BUNDLED_WATCHLIST_FILE and os.path.exists(BUNDLED_WATCHLIST_FILE):
+            try:
+                with open(BUNDLED_WATCHLIST_FILE, "r") as f:
+                    loaded = json.load(f)
+                    if isinstance(loaded, list):
+                        seed = loaded
+            except Exception:
+                pass
+        try:
+            os.makedirs(os.path.dirname(WATCHLIST_FILE), exist_ok=True)
+            with open(WATCHLIST_FILE, "w") as f:
+                json.dump(seed, f, indent=2)
+        except Exception:
+            pass
+        return list(seed)
         
     try:
         with open(WATCHLIST_FILE, "r") as f:

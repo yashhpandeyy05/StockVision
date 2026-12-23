@@ -37,7 +37,8 @@ app.add_middleware(
 )
 
 FRONTEND_DIST = os.path.join(ROOT_DIR, "frontend", "dist")
-SAVED_MODELS_DIR = os.path.join(ROOT_DIR, "saved_models")
+BUNDLED_MODELS_DIR = os.path.join(ROOT_DIR, "saved_models")
+SAVED_MODELS_DIR = "/tmp/saved_models" if os.environ.get("VERCEL") else BUNDLED_MODELS_DIR
 os.makedirs(SAVED_MODELS_DIR, exist_ok=True)
 
 # Memory Cache for trained models and datasets
@@ -57,11 +58,14 @@ def get_or_train_model(ticker: str):
         return model_cache[clean_sym]
         
     model_path = os.path.join(SAVED_MODELS_DIR, f"{clean_sym}_lstm.keras")
+    bundled_path = os.path.join(BUNDLED_MODELS_DIR, f"{clean_sym}_lstm.keras")
     train_df, meta = fetch_stock_data(clean_sym, period="5y", min_records=65)
     seq = prepare_stock_sequences(train_df, target_col="Close", window_size=60, train_ratio=0.8)
     
     if os.path.exists(model_path):
         model = load_lstm(model_path)
+    elif os.path.exists(bundled_path):
+        model = load_lstm(bundled_path)
     else:
         model = build_lstm_model(input_shape=(60, 1))
         model, _ = train_lstm_model(

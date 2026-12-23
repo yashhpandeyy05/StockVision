@@ -1,0 +1,9 @@
+.venv
+venv
+__pycache__
+*.pyc
+frontend/node_modules
+explainer
+explainer_15s
+.git
+*.log
